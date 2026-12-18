@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2019 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Tests for Config."""
 
 from backupwordpress import PATH_FILE_CONFIG

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2019 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Docker Compose WordPress project directory structure management."""
 
 from backupwordpress.pathlib import Path

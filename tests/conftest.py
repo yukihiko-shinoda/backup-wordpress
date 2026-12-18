@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2019 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Pytest configuration and fixtures for backupwordpress tests."""
 
 from collections.abc import Generator
