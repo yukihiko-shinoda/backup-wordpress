@@ -27,7 +27,7 @@ class DockerComposeWordpressProjectDirectory:
         Returns:
             Path to the most recent .sql file
         """
-        return sorted(self.init_db.glob("*.sql"), reverse=True)[0]
+        return max(self.init_db.glob("*.sql"))
 
     @property
     def temporary_static(self) -> Path:

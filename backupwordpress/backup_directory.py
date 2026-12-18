@@ -25,4 +25,4 @@ class BackupDirectory:
         Returns:
             Path to the most recent .sql file
         """
-        return sorted(self.root.glob("*.sql"), reverse=True)[0]
+        return max(self.root.glob("*.sql"))
