@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2019 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """WordPress backup execution orchestrator."""
 
 import shutil
@@ -57,7 +59,7 @@ class WordpressBackupExecutor:
         docker_compose_wordpress_project_directory = DockerComposeWordpressProjectDirectory(
             CONFIG.path_docker_compose_wordpress_project_directory,
         )
-        backup_directory = BackupDirectory(sorted(CONFIG.path_backup_root_directory.glob("./*"), reverse=True)[0])
+        backup_directory = BackupDirectory(max(CONFIG.path_backup_root_directory.glob("./*")))
         shutil.copy2(str(backup_directory.mysql_dump), str(docker_compose_wordpress_project_directory.init_db))
 
         if docker_compose_wordpress_project_directory.static_exists:

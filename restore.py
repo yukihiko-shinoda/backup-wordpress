@@ -1,11 +1,13 @@
 #!/usr/bin/env python
-"""This module implements only calling Zaim CSV converter package."""
+# SPDX-FileCopyrightText: Copyright (c) 2019 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
+"""Entry point to restore WordPress from the latest backup."""
 
 from backupwordpress.wordpress_backup_executor import WordpressBackupExecutor
 
 
 def main() -> None:
-    """This function calls Zaim CSV converter package."""
+    """Restore WordPress from the latest backup."""
     WordpressBackupExecutor.restore()
 
 

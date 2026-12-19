@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2019 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Docker Compose WordPress project directory structure management."""
 
 from backupwordpress.pathlib import Path
@@ -25,7 +27,7 @@ class DockerComposeWordpressProjectDirectory:
         Returns:
             Path to the most recent .sql file
         """
-        return sorted(self.init_db.glob("*.sql"), reverse=True)[0]
+        return max(self.init_db.glob("*.sql"))
 
     @property
     def temporary_static(self) -> Path:

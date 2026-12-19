@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2019 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Backup WordPress package for managing WordPress backups and restores."""
 
 from backupwordpress.config import Config

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Windows-specific path handling utilities.
 
 This module contains Windows-specific functionality that depends on pywin32. It should only be imported when running on
