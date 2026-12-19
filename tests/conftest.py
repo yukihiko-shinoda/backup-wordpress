@@ -31,7 +31,7 @@ class PathForTest:
 
 @pytest.fixture
 def yaml_config_file(tmp_path: Path) -> Generator[PathForTest]:
-    """This fixture prepares YAML config file and loads it."""
+    """Prepare a YAML config file and load it."""
     path_for_test = PathForTest(
         tmp_path / "backup",
         tmp_path / "docker_compose_word_press_project",
