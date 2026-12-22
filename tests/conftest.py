@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: MIT
 """Pytest configuration and fixtures for backupwordpress tests."""
 
-from collections.abc import Generator
 from dataclasses import dataclass
 from datetime import datetime
 from datetime import timezone
@@ -10,33 +9,26 @@ from pathlib import Path
 
 import pytest
 import yaml
-from fixturefilehandler.factories import DeployerFactory
-from fixturefilehandler.file_paths import YamlConfigFilePathBuilder
 
 from backupwordpress import wordpress_backup_executor
-from tests.testlibraries.instance_resource import InstanceResource
-
-YAML_CONFIG_FILE_PATH = YamlConfigFilePathBuilder(
-    path_target_directory=InstanceResource.PATH_PROJECT_HOME_DIRECTORY,
-    path_test_directory=InstanceResource.PATH_TEST_RESOURCES,
-)
-YamlConfigFileDeployer = DeployerFactory.create(YAML_CONFIG_FILE_PATH)
 
 
 @dataclass
 class PathForTest:
+    config: Path
     backup: Path
     docker_compose_wordpress_project: Path
 
 
 @pytest.fixture
-def yaml_config_file(tmp_path: Path) -> Generator[PathForTest]:
-    """Prepare a YAML config file and load it."""
+def yaml_config_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> PathForTest:
+    """Write a YAML config file into tmp_path and point the executor at it."""
     path_for_test = PathForTest(
+        tmp_path / "config_for_test.yml",
         tmp_path / "backup",
         tmp_path / "docker_compose_word_press_project",
     )
-    YAML_CONFIG_FILE_PATH.resource.write_text(
+    path_for_test.config.write_text(
         yaml.safe_dump(
             {
                 "backup_root_directory": str(path_for_test.backup),
@@ -44,10 +36,10 @@ def yaml_config_file(tmp_path: Path) -> Generator[PathForTest]:
             },
         ),
     )
-
-    YamlConfigFileDeployer.setup()
-    yield path_for_test
-    YamlConfigFileDeployer.teardown()
+    # Patch the executor's own name: it binds PATH_FILE_CONFIG by `from backupwordpress import PATH_FILE_CONFIG`,
+    # so patching `backupwordpress.PATH_FILE_CONFIG` wouldn't change the path it loads.
+    monkeypatch.setattr(wordpress_backup_executor, "PATH_FILE_CONFIG", path_for_test.config)
+    return path_for_test
 
 
 @pytest.fixture
