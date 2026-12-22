@@ -159,9 +159,8 @@ This provides a single point of control for path handling and keeps platform-spe
 ### Testing Infrastructure
 
 **Fixtures** ([tests/conftest.py](tests/conftest.py))
-- `yaml_config_file`: Creates temporary config YAML with test paths
+- `yaml_config_file`: Writes a config YAML with test paths into `tmp_path` and points `wordpress_backup_executor.PATH_FILE_CONFIG` at it
 - `patch_datetime_now`: Mocks datetime for predictable backup directory names (default: 9999-12-31 23:59:59)
-- Uses `fixturefilehandler` for deploying/tearing down config files
 
 Test resources are in [tests/testresources/](tests/testresources/) and helper libraries in [tests/testlibraries/](tests/testlibraries/).
 

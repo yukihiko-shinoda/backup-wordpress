@@ -132,7 +132,6 @@ dependencies = [
 dev = [
     { name = "exceptiongroup", marker = "python_full_version < '3.11'" },
     { name = "factory-boy" },
-    { name = "fixturefilehandler" },
     { name = "invokelint", extra = ["lint", "lint-deep", "style", "test"] },
     { name = "pydantic" },
     { name = "pytest-resource-path" },
@@ -154,7 +153,6 @@ requires-dist = [
 dev = [
     { name = "exceptiongroup", marker = "python_full_version < '3.11'" },
     { name = "factory-boy" },
-    { name = "fixturefilehandler" },
     { name = "invokelint", extras = ["lint", "lint-deep", "style", "test"], specifier = ">=0.20.1" },
     { name = "pydantic", specifier = ">=2.13.3" },
     { name = "pytest-resource-path" },
@@ -725,15 +723,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/ec/2d/f340b04ecfbaa0e3e74669eb5b1e5a3a99f2827aabda3fd22115bcb4b998/faker-40.83.0.tar.gz", hash = "sha256:f3eccb1df45a24323b374a7a4c9a3bf2ed3cac6d22b82651a6e0f312cf662c73", size = 2052136, upload-time = "2026-12-17T18:08:06.333Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ed/5f/9400d7011cb65f18de9fd74fe47596bf03a2b2a91e5df25f64d649b6960a/faker-40.83.0-py3-none-any.whl", hash = "sha256:0e801b48607cb527c5b8758fb69f07fd5e627ac022e86882fbfb97e7db4273dc", size = 2081735, upload-time = "2026-12-17T18:08:04.742Z" },
-]
-
-[[package]]
-name = "fixturefilehandler"
-version = "1.4.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/81/94/23b2a164d7d996a9269839a31d719fe16146358d1e628d05cda1876b55fb/fixturefilehandler-1.4.0.tar.gz", hash = "sha256:86e4650bb489a68c3ccb698f7a51ac6bff797dd22828237a0654c94481a4037f", size = 18719, upload-time = "2020-08-17T06:19:27.777Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/0f/fa/47c75a34fff2fadd09cab217673ae2c8e29b072f096c005b45dcbe0e3a44/fixturefilehandler-1.4.0-py3-none-any.whl", hash = "sha256:e383cc2b04e6c6975bea2f675eeeccf43987157a787ac62a3578a9263be744b0", size = 22621, upload-time = "2020-08-17T06:19:26.45Z" },
 ]
 
 [[package]]
