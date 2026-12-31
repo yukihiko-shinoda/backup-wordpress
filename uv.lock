@@ -1869,14 +1869,14 @@ wheels = [
 
 [[package]]
 name = "yamldataclassconfig"
-version = "2.2.0"
+version = "2.2.0.post1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dataclasses-json" },
     { name = "exceptiongroup", marker = "python_full_version < '3.11'" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/46/b8/805a79cce2ebf624c18f24f6e4daef8da7f79f53cfbedf7451c4b61592c6/yamldataclassconfig-2.2.0.tar.gz", hash = "sha256:3c2309ea82965d0bca61f235e82f9fa401d2772668addc17afa3f54d9e61048f", size = 30343, upload-time = "2026-12-17T03:24:50.085Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/84/eb/61df8860a206c82befd9be87d75abb6e7c9d200e5f4d90523c2d680ae317/yamldataclassconfig-2.2.0.post1.tar.gz", hash = "sha256:eb7f739503bb96c6084f5952210649da8dbad60e1980cb6fe59e9df5f78369ad", size = 30479, upload-time = "2026-12-22T11:24:32.738Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c5/47/b671a108c81937d48d510de4cb82b683a57627f1483a1b202bed604301d0/yamldataclassconfig-2.2.0-py3-none-any.whl", hash = "sha256:f920b4df3ecc1f5bc8e6805f8874fd47ff78da6a67ae4e0fa110fa1d07ab2375", size = 17175, upload-time = "2026-12-17T03:24:49.278Z" },
+    { url = "https://files.pythonhosted.org/packages/74/a8/f0d7b119c9723ee86e85f48cd9a1eeb7b722e8fe438f0e4c9f8b30560d72/yamldataclassconfig-2.2.0.post1-py3-none-any.whl", hash = "sha256:bbb248ae7c2b16755183d86e122816c3bd32cfa08715baa5d45b6ba8db51373a", size = 17288, upload-time = "2026-12-22T11:24:31.872Z" },
 ]
